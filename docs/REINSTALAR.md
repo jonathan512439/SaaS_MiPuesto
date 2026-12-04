@@ -186,8 +186,9 @@ Esto vive en la nube y sobrevive al formateo. No lo toques:
 - **Los secretos del Worker** (5): `GEMINI_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY`,
   `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`,
   `NEXT_PUBLIC_SITE_URL`.
-- **Los secretos de GitHub Actions** (5): `SUPABASE_DB_URL`, `ENSAYO_DB_URL`,
-  `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `SUPABASE_KEEPALIVE_SECRET`.
+- **Los secretos de GitHub Actions** (4): `SUPABASE_DB_URL`, `ENSAYO_DB_URL`,
+  `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`. El keepalive de Supabase y su
+  secreto se retiraron el 2026-12-04.
 - **La variable** `R2_BUCKET_RESPALDOS` = `mipuesto-respaldos`.
 - El despliegue automático de Cloudflare al empujar a `main`.
 - Las 5 tareas de `pg_cron` en la base.

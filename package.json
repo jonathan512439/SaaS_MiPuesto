@@ -42,8 +42,6 @@
     "test:fase7:linked": "supabase db query --linked --file supabase/tests/remote/fase7-audit.sql",
     "test:fase8:linked": "supabase db query --linked --file supabase/tests/remote/fase8-audit.sql",
     "test:fase9:linked": "supabase db query --linked --file supabase/tests/remote/fase9-audit.sql",
-    "supabase:functions:deploy": "supabase functions deploy ping-keepalive --use-api",
-    "ops:keepalive:configurar": "node --env-file-if-exists=.env.local scripts/configurar-keepalive.mjs",
     "auth:invitar": "node --env-file-if-exists=.env.local scripts/invitar-admin.mjs",
     "privacidad:borrar-cliente": "node --env-file-if-exists=.env.local scripts/privacidad-borrar-cliente.mjs",
     "suscripcion:ver": "node --env-file-if-exists=.env.local scripts/suscripciones.mjs ver",
