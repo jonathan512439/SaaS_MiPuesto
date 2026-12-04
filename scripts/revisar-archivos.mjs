@@ -18,6 +18,8 @@ import { appendFileSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
+import { filasDeDbQuery } from "./filas-de-db-query.mjs";
+
 const CLI = join(process.cwd(), "node_modules", "supabase", "dist", "supabase.js");
 const MOSTRAR_SIN_USO = 30;
 
@@ -45,8 +47,8 @@ function consultar(argumentos) {
     if (salida.status !== 0) {
       throw new Error(`La consulta falló:\n${salida.stderr.replaceAll(/postgres(ql)?:\/\/\S+/g, "postgresql://…")}`);
     }
-    const inicio = salida.stdout.indexOf("{");
-    return JSON.parse(salida.stdout.slice(inicio)).rows ?? [];
+    /* Lista sola en GitHub, sobre `{rows}` si la corre un agente: las dos. */
+    return filasDeDbQuery(salida.stdout);
   } finally {
     rmSync(carpeta, { recursive: true, force: true });
   }
